@@ -1,0 +1,25 @@
+{
+  "name": "sito-paleolitico",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "luoghi": "node scripts/scarica-luoghi.mjs",
+    "dev": "npm run luoghi && astro dev",
+    "build": "npm run luoghi && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "astro": "^7.5.0",
+    "leaflet": "^1.9.4",
+    "marked": "^18.4.1",
+    "papaparse": "^5.7.1",
+    "sanitize-html": "^2.18.2"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23"
+  },
+  "engines": { "node": ">=22" }
+}

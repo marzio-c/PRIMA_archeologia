@@ -1,0 +1,166 @@
+---
+// Mappa dei luoghi. Con `evidenzia` (id di un luogo) diventa la mini-mappa
+// della scheda: inquadra il luogo e i suoi collegamenti e li tiene in evidenza.
+import { luoghi, etichettaTipo, localita, NOMI_SOTTOTIPO } from '../lib/luoghi';
+import { svgPin } from '../lib/pin';
+import { url } from '../lib/url';
+import config from '../config.json';
+
+interface Props { evidenzia?: string; conFiltro?: boolean; classe?: string }
+const { evidenzia, conFiltro = !evidenzia, classe } = Astro.props;
+
+const dati = luoghi
+  .filter((l) => l.lat !== null && l.lng !== null)
+  .map((l) => ({
+    id: l.id,
+    tipo: l.tipo,
+    sottotipo: l.sottotipo,
+    titolo: l.titolo,
+    descrizione: l.descrizione,
+    localita: localita(l),
+    periodo: l.periodo,
+    etichetta: etichettaTipo(l),
+    lat: l.lat,
+    lng: l.lng,
+    musei: l.musei,
+    siti: l.siti,
+    href: url(`luoghi/${l.id}/`),
+  }));
+
+const sottotipi = (Object.keys(NOMI_SOTTOTIPO) as (keyof typeof NOMI_SOTTOTIPO)[])
+  .filter((s) => dati.some((d) => d.sottotipo === s));
+const nomiBrevi = { grotta: 'grotte', riparo: 'ripari', all_aperto: 'all\'aperto' };
+---
+<div class:list={['mappa', classe, { 'mappa--mini': evidenzia }]} data-mappa data-evidenzia={evidenzia}>
+  <script type="application/json" data-luoghi set:html={JSON.stringify({ luoghi: dati, centro: config.mappa.centro, zoom: config.mappa.zoom })} />
+  <div class="mappa-tela" data-tela role="region" aria-label="Mappa dei siti e dei musei"></div>
+
+  {conFiltro && (
+    <form class="filtro" data-filtro aria-label="Filtra la mappa">
+      <fieldset>
+        <legend class="visivamente-nascosto">Mostra sulla mappa</legend>
+        <label class="filtro-voce">
+          <input type="checkbox" name="tipo" value="sito" checked />
+          <span class="filtro-segno" set:html={svgPin('sito')} />
+          <span>Siti archeologici</span>
+        </label>
+        {sottotipi.length > 0 && (
+          <div class="filtro-sottotipi" data-sottotipi>
+            {sottotipi.map((s) => (
+              <label class="filtro-voce filtro-voce--sotto">
+                <input type="checkbox" name="sottotipo" value={s} checked />
+                <span class="filtro-segno" set:html={svgPin('sito', s)} />
+                <span>{nomiBrevi[s]}</span>
+              </label>
+            ))}
+          </div>
+        )}
+        <label class="filtro-voce">
+          <input type="checkbox" name="tipo" value="museo" checked />
+          <span class="filtro-segno" set:html={svgPin('museo')} />
+          <span>Musei</span>
+        </label>
+      </fieldset>
+    </form>
+  )}
+  <p class="mappa-aiuto" aria-live="polite" data-aiuto>
+    Passa su un sito per vedere in quali musei sono conservati i reperti.
+  </p>
+</div>
+
+<script>
+  import { avviaMappa } from '../scripts/mappa';
+  document.querySelectorAll<HTMLElement>('[data-mappa]').forEach(avviaMappa);
+</script>
+
+<style is:global>
+  .mappa { position: relative; }
+  .mappa-tela {
+    height: min(75vh, 46rem);
+    min-height: 26rem;
+    background: var(--calcare-chiaro);
+  }
+  .mappa--mini .mappa-tela { height: 22rem; min-height: 0; }
+
+  /* Fondo OSM ammorbidito verso il calcare, così i segni restano protagonisti */
+  /* Leaflet 1.9.4 mette «plus-lighter» sulle tessere: con il velo sopra lascia righe chiare tra le tessere */
+  .mappa .leaflet-container img.leaflet-tile { mix-blend-mode: normal; }
+  .velo { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+  .velo--tinta { background: #dcdfd6; mix-blend-mode: color; }
+  .velo--luce { background: rgb(236 238 232 / 0.32); }
+  .mappa .leaflet-container { font-family: var(--f-testo); background: var(--calcare-chiaro); }
+  .mappa .leaflet-control-attribution { font-size: 0.7rem; background: rgb(236 238 232 / 0.85); }
+
+  /* Filtro = legenda */
+  .filtro {
+    position: absolute;
+    z-index: 1000;
+    left: var(--margine);
+    /* sopra la riga di aiuto che sta sotto la mappa */
+    bottom: calc(1.5rem + 2.6 * var(--t-meno) + 1.2rem);
+    padding: 0.9rem 1.1rem 0.8rem;
+    background: var(--calcare-chiaro);
+    border: 1px solid var(--linea);
+    border-radius: 3px;
+    font-family: var(--f-titoli);
+    font-size: 0.95rem;
+    box-shadow: 0 1px 0 var(--linea);
+  }
+  .filtro fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .filtro-voce { display: flex; align-items: center; gap: 0.55rem; cursor: pointer; }
+  .filtro-voce input { accent-color: var(--manganese); width: 1.05rem; height: 1.05rem; margin: 0; }
+  .filtro-segno { display: inline-flex; width: 1.4rem; justify-content: center; }
+  .filtro-segno svg { height: 1.35rem; width: auto; }
+  .filtro-sottotipi { display: grid; gap: 0.2rem; padding-left: 1.6rem; margin-bottom: 0.2rem; }
+  .filtro-voce--sotto { font-size: 0.88rem; }
+  .filtro-voce--sotto .filtro-segno svg { height: 1.15rem; }
+  .filtro-sottotipi[data-spento] { opacity: 0.4; }
+
+  .mappa-aiuto {
+    margin: 0;
+    padding: 0.6rem var(--margine);
+    font-size: var(--t-meno);
+    color: var(--manganese-tenue);
+    min-height: 2.6em;
+  }
+
+  @media (max-width: 40rem) {
+    .filtro { position: static; margin: 0; border-radius: 0; border-width: 0 0 1px; }
+    .filtro fieldset { grid-template-columns: auto 1fr; column-gap: 1.2rem; }
+    .filtro-sottotipi { grid-row: span 2; padding-left: 0; }
+  }
+
+  /* ── Segni sulla mappa ── */
+  .segnaposto { background: none; border: 0; }
+  .segnaposto svg { display: block; overflow: visible; transition: transform 0.15s ease, opacity 0.2s ease; }
+
+  .segnaposto:hover svg, .segnaposto:focus-visible svg { transform: scale(1.12); }
+  .segnaposto:focus-visible { outline: none; }
+  .segnaposto:focus-visible .pin-forma { stroke: var(--ematite); stroke-width: 3; }
+  .mappa .is-attivo svg { transform: scale(1.2); }
+  .mappa .is-attivo .pin-forma { stroke: var(--ematite); stroke-width: 2.6; }
+  .mappa .is-collegato svg { transform: scale(1.12); }
+  .mappa .is-collegato .pin-forma { stroke: var(--ocra-scura); stroke-width: 3; }
+  .mappa .is-attenuato svg { opacity: 0.28; }
+
+  .collegamento { stroke: var(--ematite); stroke-dasharray: 5 6; stroke-linecap: round; animation: comparsa 0.25s ease; }
+  @keyframes comparsa { from { opacity: 0; } }
+
+  /* ── Anteprima (popup) ── */
+  .mappa .leaflet-popup-content-wrapper {
+    background: var(--calcare-chiaro);
+    color: var(--manganese);
+    border-radius: 3px;
+    box-shadow: 0 2px 10px rgb(46 43 40 / 0.22);
+  }
+  .mappa .leaflet-popup-tip { background: var(--calcare-chiaro); }
+  .mappa .leaflet-popup-content { margin: 1rem 1.1rem 0.9rem; font-size: 0.95rem; line-height: 1.45; }
+  .anteprima h3 { font-size: 1.15rem; margin: 0 0 0.15rem; }
+  .anteprima-tipo { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; font-family: var(--f-titoli); font-size: 0.85rem; color: var(--manganese-tenue); }
+  .anteprima-tipo svg { height: 1rem; width: auto; }
+  .anteprima p { margin: 0 0 0.6rem; }
+  .anteprima .anteprima-dove { margin-top: -0.35rem; font-size: 0.85rem; color: var(--manganese-tenue); }
+  .anteprima-collegati { font-size: 0.88rem; color: var(--manganese-tenue); }
+  .mappa .leaflet-container a.anteprima-link { color: var(--manganese); font-family: var(--f-titoli); font-weight: 600; }
+  .mappa .leaflet-container a.leaflet-popup-close-button { color: var(--manganese-tenue); }
+</style>

@@ -1,0 +1,50 @@
+---
+// Elenco testuale di tutti i luoghi: complementare alla mappa,
+// funziona anche senza JavaScript e con i lettori di schermo.
+import { luoghi, etichettaTipo } from '../lib/luoghi';
+import { svgPin } from '../lib/pin';
+import { url } from '../lib/url';
+
+const ordina = (a: { titolo: string }, b: { titolo: string }) => a.titolo.localeCompare(b.titolo, 'it');
+const gruppi = [
+  { titolo: 'Siti archeologici', voci: luoghi.filter((l) => l.tipo === 'sito').sort(ordina) },
+  { titolo: 'Musei', voci: luoghi.filter((l) => l.tipo === 'museo').sort(ordina) },
+];
+---
+<section class="elenco" aria-label="Tutti i luoghi">
+  {gruppi.map((g) => g.voci.length > 0 && (
+    <div class="elenco-gruppo">
+      <h2>{g.titolo}</h2>
+      <ul>
+        {g.voci.map((l) => (
+          <li>
+            <span class="elenco-segno" set:html={svgPin(l.tipo, l.sottotipo)} />
+            <a href={url(`luoghi/${l.id}/`)}>{l.titolo}</a>
+            <span class="elenco-tipo">{etichettaTipo(l)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+
+<style>
+  .elenco {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2rem 4rem;
+    padding: 3rem var(--margine) 0;
+  }
+  h2 { font-size: var(--t-1); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 1.6rem 1fr;
+    column-gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-top: 1px solid var(--linea);
+  }
+  .elenco-segno { grid-row: span 2; display: flex; justify-content: center; padding-top: 0.2rem; }
+  .elenco-segno :global(svg) { height: 1.3rem; width: auto; }
+  .elenco-tipo { font-size: var(--t-meno); color: var(--manganese-tenue); }
+</style>

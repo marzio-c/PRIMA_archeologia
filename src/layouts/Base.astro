@@ -1,0 +1,28 @@
+---
+import '../styles/globale.css';
+import Intestazione from '../components/Intestazione.astro';
+import PieDiPagina from '../components/PieDiPagina.astro';
+import config from '../config.json';
+
+interface Props { titolo?: string; descrizione?: string }
+const { titolo, descrizione = config.sottotitolo } = Astro.props;
+const titoloCompleto = titolo ? `${titolo} | ${config.titolo}` : `${config.titolo}, ${config.sottotitolo}`;
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titoloCompleto}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="salta" href="#contenuto">Vai al contenuto</a>
+    <Intestazione />
+    <main id="contenuto">
+      <slot />
+    </main>
+    <PieDiPagina />
+  </body>
+</html>

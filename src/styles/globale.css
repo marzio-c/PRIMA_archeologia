@@ -1,0 +1,122 @@
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/literata/opsz.css';
+@import '@fontsource-variable/literata/opsz-italic.css';
+
+/* ── Token ─────────────────────────────────────────────
+   Materiali del Paleolitico usati come segni cartografici. */
+:root {
+  --calcare: #dcdfd6;        /* fondo: calcare freddo delle Prealpi */
+  --calcare-chiaro: #eceee8; /* superfici rialzate, pannelli */
+  --manganese: #2e2b28;      /* testo: il nero dei pigmenti al manganese */
+  --manganese-tenue: #5c5852;
+  --ocra: #c4952b;           /* siti */
+  --ocra-scura: #8f6a17;     /* ocra leggibile come testo/sottolineatura */
+  --selce: #4e5c66;          /* musei */
+  --ematite: #8a3a2c;        /* solo stati attivi e focus */
+  --linea: #b9bdb2;
+
+  --f-testo: 'Literata Variable', Georgia, serif;
+  --f-titoli: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Scala tipografica a quarta (1.333) su base 18px */
+  --t-0: 1.125rem;
+  --t-1: 1.333rem;
+  --t-2: 1.777rem;
+  --t-3: 2.369rem;
+  --t-4: 3.157rem;
+  --t-meno: 0.889rem;
+
+  --misura: 66ch;
+  --margine: clamp(1.25rem, 4vw, 3rem);
+  --altezza-testata: 4rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--calcare);
+  color: var(--manganese);
+  font-family: var(--f-testo);
+  font-size: var(--t-0);
+  line-height: 1.65;
+  font-optical-sizing: auto;
+}
+
+h1, h2, h3 {
+  font-family: var(--f-titoli);
+  font-stretch: 118%;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin: 0 0 0.5em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(var(--t-3), 5vw, var(--t-4)); font-weight: 700; }
+h2 { font-size: var(--t-2); }
+h3 { font-size: var(--t-1); }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--ocra);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-color: var(--ematite); }
+
+:focus-visible {
+  outline: 3px solid var(--ematite);
+  outline-offset: 2px;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.salta {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  background: var(--manganese);
+  color: var(--calcare);
+  padding: 0.5rem 1rem;
+  z-index: 2000;
+}
+.salta:focus { left: 0.5rem; }
+
+.visivamente-nascosto {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Testo lungo delle pagine e delle schede */
+.prosa { max-width: var(--misura); }
+.prosa h2 { margin-top: 1.6em; }
+.prosa blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.25em;
+  border-left: 3px solid var(--ocra);
+  font-style: italic;
+}
+
+/* Segni di siti e musei (mappa, filtro, elenchi) */
+.pin-forma { stroke: var(--manganese); stroke-width: 1.5; }
+.pin--sito .pin-forma { fill: var(--ocra); }
+.pin--museo .pin-forma { fill: var(--selce); }
+.pin-cornice { fill: none; stroke: var(--calcare); stroke-width: 1.8; }
+.pin-segno-pieno { fill: var(--manganese); }
+.pin-segno-linea { fill: none; stroke: var(--manganese); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

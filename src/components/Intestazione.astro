@@ -1,0 +1,119 @@
+---
+import { costruisciMenu } from '../lib/menu';
+import { url } from '../lib/url';
+import config from '../config.json';
+
+const menu = await costruisciMenu();
+const qui = Astro.url.pathname;
+const attiva = (href: string) => href !== url('') && qui.startsWith(href);
+---
+<header class="testata">
+  <a class="marchio" href={url('')} aria-label={`${config.titolo}, home`}>{config.titolo}</a>
+
+  <details class="menu-mobile">
+    <summary>Menu</summary>
+  </details>
+
+  <nav class="navigazione" aria-label="Principale">
+    <ul>
+      {menu.map((v) => v.figli ? (
+        <li class="con-figli">
+          <details>
+            <summary class:list={{ attiva: v.figli.some((f) => attiva(f.href)) }}>{v.titolo}</summary>
+            <ul>
+              {v.figli.map((f) => (
+                <li><a href={f.href} aria-current={attiva(f.href) ? 'page' : undefined}>{f.titolo}</a></li>
+              ))}
+            </ul>
+          </details>
+        </li>
+      ) : (
+        <li><a href={v.href} aria-current={attiva(v.href) ? 'page' : undefined}>{v.titolo}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  // Su schermi stretti il pulsante «Menu» apre e chiude la navigazione.
+  const testata = document.querySelector('.testata')!;
+  const pulsante = testata.querySelector<HTMLDetailsElement>('.menu-mobile')!;
+  pulsante.addEventListener('toggle', () => testata.classList.toggle('aperta', pulsante.open));
+  // Chiude i sottomenu cliccando altrove.
+  document.addEventListener('click', (e) => {
+    testata.querySelectorAll<HTMLDetailsElement>('.con-figli details[open]').forEach((d) => {
+      if (!d.contains(e.target as Node)) d.open = false;
+    });
+  });
+</script>
+
+<style>
+  .testata {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    min-height: var(--altezza-testata);
+    padding: 0 var(--margine);
+    background: var(--manganese);
+    color: var(--calcare);
+    font-family: var(--f-titoli);
+  }
+  .marchio {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 1.35rem;
+    letter-spacing: 0.32em;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .navigazione ul { list-style: none; margin: 0; padding: 0; }
+  .navigazione > ul { display: flex; gap: 1.6rem; align-items: center; }
+  .navigazione a, .navigazione summary {
+    display: block;
+    padding: 0.4rem 0;
+    font-size: 0.98rem;
+    font-stretch: 105%;
+    text-decoration: none;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .navigazione summary { list-style: none; }
+  .navigazione summary::-webkit-details-marker { display: none; }
+  .navigazione summary::after { content: ' ▾'; font-size: 0.8em; }
+  .navigazione a:hover, .navigazione summary:hover { border-bottom-color: var(--linea); }
+  .navigazione [aria-current='page'], .navigazione .attiva { border-bottom-color: var(--ocra); }
+
+  .con-figli { position: relative; }
+  .con-figli ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.6rem);
+    min-width: 12rem;
+    padding: 0.5rem 1rem;
+    background: var(--manganese);
+    border-top: 2px solid var(--ocra);
+  }
+
+  .menu-mobile { display: none; }
+  .menu-mobile summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--manganese-tenue);
+    border-radius: 2px;
+  }
+  .menu-mobile summary::-webkit-details-marker { display: none; }
+
+  @media (max-width: 52rem) {
+    .testata { flex-wrap: wrap; gap: 0; }
+    .menu-mobile { display: block; }
+    .navigazione { display: none; width: 100%; padding-bottom: 1rem; }
+    .testata.aperta .navigazione { display: block; }
+    .navigazione > ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .navigazione a, .navigazione summary { padding: 0.7rem 0; border-bottom: 1px solid #45413c; }
+    .con-figli ul { position: static; border: 0; padding: 0 0 0 1rem; }
+  }
+</style>

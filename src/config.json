@@ -1,0 +1,16 @@
+{
+  "titolo": "PRIMA",
+  "sottotitolo": "Palaeo-mesolithic Reoccupation of the Italian Mid and high Altitudes",
+  "urlFoglioCsv": "",
+  "mappa": {
+    "centro": [
+      46.0,
+      11.4
+    ],
+    "zoom": 8
+  },
+  "voceLuoghi": {
+    "titolo": "siti e musei",
+    "ordine": 4
+  }
+}

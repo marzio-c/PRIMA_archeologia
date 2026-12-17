@@ -1,0 +1,97 @@
+---
+// Una pagina per ogni file Markdown in src/content/pagine (tranne home.md).
+// Una pagina con una cartella omonima (temi.md + temi/) mostra l'elenco delle sue pagine;
+// le pagine nella cartella rimandano alla pagina madre e alla successiva.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { figlie, genitore } from '../lib/pagine';
+import { url, urlImmagine } from '../lib/url';
+
+export async function getStaticPaths() {
+  const pagine = await getCollection('pagine');
+  return pagine
+    .filter((p) => p.id !== 'home')
+    .map((pagina) => ({ params: { pagina: pagina.id }, props: { pagina } }));
+}
+
+const { pagina } = Astro.props;
+const { Content } = await render(pagina);
+const immagine = urlImmagine(pagina.data.immagine);
+const sottopagine = await figlie(pagina.id);
+const madre = await genitore(pagina.id);
+const sorelle = madre ? await figlie(madre.id) : [];
+const successiva = sorelle[sorelle.findIndex((p) => p.id === pagina.id) + 1];
+---
+<Base titolo={pagina.data.titolo} descrizione={pagina.data.descrizione}>
+  <article class="pagina">
+    <header>
+      {madre && <a class="pagina-madre" href={url(`${madre.id}/`)}>{madre.data.titolo}</a>}
+      {!madre && pagina.data.sezione && <p class="pagina-madre">{pagina.data.sezione}</p>}
+      <h1>{pagina.data.titolo}</h1>
+    </header>
+
+    {immagine && <img class="pagina-immagine" src={immagine} alt="" />}
+
+    <div class="prosa">
+      <Content />
+    </div>
+
+    {sottopagine.length > 0 && (
+      <ul class="sottopagine">
+        {sottopagine.map((s) => (
+          <li>
+            <h2><a href={url(`${s.id}/`)}>{s.data.titolo}</a></h2>
+            {s.data.descrizione && <p>{s.data.descrizione}</p>}
+          </li>
+        ))}
+      </ul>
+    )}
+
+    {madre && (
+      <nav class="pagina-seguito" aria-label="Altre pagine">
+        <a href={url(`${madre.id}/`)}>Torna a {madre.data.titolo}</a>
+        {successiva && <a href={url(`${successiva.id}/`)}>Prosegui con {successiva.data.titolo}</a>}
+      </nav>
+    )}
+  </article>
+</Base>
+
+<style>
+  .pagina { padding: 2.5rem var(--margine) 0; }
+  header { max-width: 52rem; margin-bottom: 2.5rem; }
+  .pagina-madre {
+    display: inline-block;
+    margin: 0 0 0.75rem;
+    font-family: var(--f-titoli);
+    font-size: var(--t-meno);
+    color: var(--manganese-tenue);
+  }
+  h1 { margin: 0; }
+  .pagina-immagine { width: 100%; max-height: 60vh; object-fit: cover; margin-bottom: 3rem; }
+  .prosa :global(img) { margin: 2rem 0; }
+
+  .sottopagine {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: var(--misura);
+  }
+  .sottopagine li { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--linea); }
+  .sottopagine li:last-child { border-bottom: 1px solid var(--linea); }
+  .sottopagine h2 { font-size: var(--t-2); margin-bottom: 0.3em; }
+  .sottopagine h2 a { text-decoration-thickness: 3px; }
+  .sottopagine p { margin: 0; color: var(--manganese-tenue); }
+
+  .pagina-seguito {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    max-width: var(--misura);
+    margin-top: 3.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--linea);
+    font-family: var(--f-titoli);
+  }
+  .pagina-seguito a:last-child:not(:first-child) { text-align: right; }
+</style>

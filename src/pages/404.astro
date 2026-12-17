@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base titolo="Pagina non trovata">
+  <section class="vuoto">
+    <h1>Questa pagina non esiste</h1>
+    <p>L'indirizzo potrebbe essere cambiato: per esempio, l'id di un luogo nel foglio è stato modificato o la riga è stata tolta.</p>
+    <p><a href={url('luoghi/')}>Vai a siti e musei</a> oppure <a href={url('')}>torna alla home</a>.</p>
+  </section>
+</Base>
+
+<style>
+  .vuoto { padding: 4rem var(--margine) 0; max-width: 46rem; }
+</style>

@@ -1,0 +1,18 @@
+---
+import config from '../config.json';
+---
+<footer class="piede">
+  <p><strong>{config.titolo}</strong>, {config.sottotitolo}</p>
+  <p class="crediti">Mappa: © <a href="https://www.openstreetmap.org/copyright">contributori di OpenStreetMap</a></p>
+</footer>
+
+<style>
+  .piede {
+    margin-top: 5rem;
+    padding: 2rem var(--margine) 2.5rem;
+    border-top: 1px solid var(--linea);
+    font-size: var(--t-meno);
+    color: var(--manganese-tenue);
+  }
+  .piede p { margin: 0 0 0.3em; }
+</style>

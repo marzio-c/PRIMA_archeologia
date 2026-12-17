@@ -1,0 +1,4 @@
+id,nome,tipo,sottotipo,lat,lng,comune,regione,periodo,descrizione_breve,immagine,musei_reperti,link_esterno,pubblicato
+esempio-grotta,Nome della grotta,sito,grotta,46.1234,11.5678,Comune,Regione,Paleolitico superiore,"Una o due frasi che compaiono nell'anteprima sulla mappa.",https://esempio.it/foto.jpg,esempio-museo,,sì
+esempio-sito-aperto,Nome del sito all'aperto,sito,all'aperto,46.2000,11.7000,Comune,Regione,Mesolitico,"Breve descrizione.",foto-sito.jpg,esempio-museo,,sì
+esempio-museo,Nome del museo,museo,,46.0600,11.1100,Comune,Regione,,"Breve descrizione del museo.",,,https://www.esempio-museo.it,sì

@@ -1,0 +1,108 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Mappa from '../components/Mappa.astro';
+import ElencoLuoghi from '../components/ElencoLuoghi.astro';
+import config from '../config.json';
+import { figlie } from '../lib/pagine';
+import { url } from '../lib/url';
+
+const home = await getEntry('pagine', 'home');
+const { Content } = home ? await render(home) : { Content: null };
+// In home compaiono i temi che hanno una descrizione.
+const temi = (await figlie('temi')).filter((t) => t.data.descrizione);
+const incorpora = home?.data.incorpora;
+---
+<Base descrizione={home?.data.descrizione}>
+  <section class="apertura">
+    <h1>{config.titolo}</h1>
+    <p class="sottotitolo">{config.sottotitolo}</p>
+    <div class="apertura-testo prosa">{Content && <Content />}</div>
+  </section>
+
+  <Mappa />
+
+  {temi.length > 0 && (
+    <section class="temi" aria-labelledby="titolo-temi">
+      <h2 id="titolo-temi"><a href={url('temi/')}>temi</a></h2>
+      <ul>
+        {temi.map((t) => (
+          <li>
+            <h3><a href={url(`${t.id}/`)}>{t.data.titolo}</a></h3>
+            <p>{t.data.descrizione}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {incorpora && (
+    <section class="incorpora">
+      <h2>{incorpora.titolo}</h2>
+      <div class="incorpora-cornice">
+        <iframe src={incorpora.url} title={incorpora.titolo} loading="lazy" allow="fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+      </div>
+    </section>
+  )}
+
+  <ElencoLuoghi />
+</Base>
+
+<style>
+  .apertura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 0.5rem 3rem;
+    align-items: end;
+    padding: 3.5rem var(--margine) 2.5rem;
+  }
+  h1 {
+    grid-row: span 2;
+    margin: 0;
+    font-size: clamp(3.5rem, 11vw, 8.5rem);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 0.85;
+  }
+  .sottotitolo {
+    margin: 0;
+    font-family: var(--f-titoli);
+    font-stretch: 112%;
+    font-size: var(--t-1);
+    line-height: 1.3;
+  }
+  .apertura-testo :global(p:last-child) { margin-bottom: 0; }
+  .temi {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 1rem 3rem;
+    padding: 4rem var(--margine) 1rem;
+  }
+  .temi > h2 { font-size: var(--t-2); }
+  .temi > h2 a { text-decoration: none; }
+  .temi ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem 2.5rem;
+  }
+  .temi li { border-top: 3px solid var(--manganese); padding-top: 0.9rem; }
+  .temi h3 { font-size: var(--t-1); margin-bottom: 0.4em; }
+  .temi h3 a { text-decoration: none; }
+  .temi h3 a:hover { text-decoration: underline; text-decoration-color: var(--ocra); }
+  .temi p { margin: 0; font-size: 1rem; line-height: 1.6; }
+
+  .incorpora { padding: 4rem var(--margine) 0; }
+  .incorpora h2 { font-size: var(--t-2); }
+  .incorpora-cornice { aspect-ratio: 16 / 9; max-height: 80vh; background: var(--calcare-chiaro); border: 1px solid var(--linea); }
+  .incorpora iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+  @media (max-width: 52rem) {
+    .temi { grid-template-columns: 1fr; }
+    .apertura { grid-template-columns: 1fr; padding-top: 2.5rem; }
+    h1 { grid-row: auto; margin-bottom: 0.5rem; }
+  }
+</style>

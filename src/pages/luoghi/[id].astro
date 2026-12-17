@@ -1,0 +1,155 @@
+---
+// Una pagina per ogni riga del foglio: /luoghi/<id>/
+import Base from '../../layouts/Base.astro';
+import Mappa from '../../components/Mappa.astro';
+import { luoghi, perId, etichettaTipo, localita, type Luogo } from '../../lib/luoghi';
+import { svgPin } from '../../lib/pin';
+import { url, urlImmagine } from '../../lib/url';
+
+export function getStaticPaths() {
+  return luoghi.map((luogo) => ({ params: { id: luogo.id }, props: { luogo } }));
+}
+
+const { luogo } = Astro.props as { luogo: Luogo };
+const collegati = (luogo.tipo === 'sito' ? luogo.musei : luogo.siti)
+  .map((id) => perId.get(id))
+  .filter(Boolean) as Luogo[];
+const titoloCollegati = luogo.tipo === 'sito' ? 'Reperti conservati in' : 'Conserva reperti da';
+const haPosizione = luogo.lat !== null && luogo.lng !== null;
+const immagine = urlImmagine(luogo.immagine);
+const dove = localita(luogo);
+const linkDominio = luogo.link ? new URL(luogo.link).hostname.replace(/^www\./, '') : null;
+
+const gradi = (v: number, pos: string, neg: string) =>
+  `${Math.abs(v).toLocaleString('it-IT', { minimumFractionDigits: 4, maximumFractionDigits: 4 })}° ${v >= 0 ? pos : neg}`;
+const coordinate = haPosizione ? `${gradi(luogo.lat!, 'N', 'S')}\u2003${gradi(luogo.lng!, 'E', 'O')}` : null;
+const linkOsm = haPosizione
+  ? `https://www.openstreetmap.org/?mlat=${luogo.lat}&mlon=${luogo.lng}#map=14/${luogo.lat}/${luogo.lng}`
+  : null;
+---
+<Base titolo={luogo.titolo} descrizione={luogo.descrizione || undefined}>
+  <article class="scheda">
+    <header class="scheda-testa">
+      <a class="scheda-indietro" href={url('luoghi/')}>Tutti i siti e i musei</a>
+      <h1>{luogo.titolo}</h1>
+      <p class="scheda-tipo">
+        <span class="scheda-segno" set:html={svgPin(luogo.tipo, luogo.sottotipo)} />
+        {etichettaTipo(luogo)}
+      </p>
+      {(dove || luogo.periodo) && (
+        <dl class="scheda-dati">
+          {dove && <div><dt>Dove</dt><dd>{dove}</dd></div>}
+          {luogo.periodo && <div><dt>Periodo</dt><dd>{luogo.periodo}</dd></div>}
+        </dl>
+      )}
+      {luogo.descrizione && <p class="scheda-sommario">{luogo.descrizione}</p>}
+    </header>
+
+    {immagine && (
+      <figure class="scheda-immagine">
+        <img src={immagine} alt={luogo.titolo} loading="eager" decoding="async" />
+      </figure>
+    )}
+
+    <div class="scheda-corpo">
+      <div class="prosa" set:html={luogo.testoHtml} />
+
+      <aside class="scheda-lato" aria-label="Posizione e collegamenti">
+        {haPosizione ? (
+          <>
+            <Mappa evidenzia={luogo.id} classe="scheda-mappa" />
+            <p class="scheda-coordinate">
+              {coordinate}<br />
+              <a href={linkOsm}>Apri in OpenStreetMap</a>
+            </p>
+          </>
+        ) : (
+          <p class="scheda-nota">La posizione di questo luogo non è ancora indicata.</p>
+        )}
+
+        {luogo.link && (
+          <p class="scheda-link"><a href={luogo.link} rel="noopener">{linkDominio}</a></p>
+        )}
+
+        {collegati.length > 0 && (
+          <section class="scheda-collegati">
+            <h2>{titoloCollegati}</h2>
+            <ul>
+              {collegati.map((c) => (
+                <li>
+                  <span class="scheda-segno" set:html={svgPin(c.tipo, c.sottotipo)} />
+                  <a href={url(`luoghi/${c.id}/`)}>{c.titolo}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </aside>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .scheda { padding: 2.5rem var(--margine) 0; }
+  .scheda-testa { max-width: 52rem; margin-bottom: 2.5rem; }
+  .scheda-indietro {
+    display: inline-block;
+    margin-bottom: 1.75rem;
+    font-family: var(--f-titoli);
+    font-size: var(--t-meno);
+  }
+  .scheda-indietro::before { content: '← '; }
+  h1 { margin-bottom: 0.3em; }
+  .scheda-tipo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--f-titoli);
+    font-stretch: 108%;
+    color: var(--manganese-tenue);
+  }
+  .scheda-segno { display: inline-flex; }
+  .scheda-segno :global(svg) { height: 1.3rem; width: auto; }
+  .scheda-dati { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin: 1rem 0 0; }
+  .scheda-dati div { display: flex; gap: 0.5rem; align-items: baseline; }
+  .scheda-dati dt { font-family: var(--f-titoli); font-size: var(--t-meno); color: var(--manganese-tenue); }
+  .scheda-dati dt::after { content: ':'; }
+  .scheda-dati dd { margin: 0; }
+  .scheda-link { margin: 0.8rem 0 0; font-size: var(--t-meno); }
+  .scheda-link a::after { content: ' ↗'; }
+  .scheda-sommario { font-size: var(--t-1); line-height: 1.45; max-width: 40ch; margin-top: 1.2rem; }
+
+  .scheda-immagine { margin: 0 0 3rem; }
+  .scheda-immagine img { width: 100%; max-height: 70vh; object-fit: cover; }
+
+  .scheda-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, var(--misura)) minmax(18rem, 26rem);
+    justify-content: space-between;
+    gap: 3rem 4rem;
+    align-items: start;
+  }
+  .scheda-lato { position: sticky; top: calc(var(--altezza-testata) + 1.5rem); }
+  .scheda-lato :global(.mappa-tela) { border: 1px solid var(--linea); }
+  .scheda-lato :global(.mappa-aiuto) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .scheda-coordinate { margin: 0.6rem 0 0; font-size: var(--t-meno); color: var(--manganese-tenue); }
+  .scheda-nota { padding: 1rem; border: 1px dashed var(--linea); font-size: var(--t-meno); }
+
+  .scheda-collegati { margin-top: 2rem; }
+  .scheda-collegati h2 { font-size: var(--t-0); font-stretch: 108%; margin-bottom: 0.4rem; }
+  .scheda-collegati ul { list-style: none; margin: 0; padding: 0; }
+  .scheda-collegati li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--linea);
+  }
+
+  @media (max-width: 60rem) {
+    .scheda-corpo { grid-template-columns: 1fr; }
+    .scheda-lato { position: static; }
+  }
+</style>

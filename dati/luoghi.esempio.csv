@@ -1,0 +1,16 @@
+id,nome,tipo,sottotipo,lat,lng,comune,regione,periodo,descrizione_breve,immagine,musei_reperti,link_esterno,pubblicato
+riparo-tagliente,Riparo Tagliente,sito,riparo,45.5856,11.0050,Stallavena di Grezzana,Veneto,Paleolitico superiore,"Riparo sotto roccia nei Monti Lessini, frequentato alla fine del Paleolitico.",,museo-verona,,sì
+riparo-dalmeri,Riparo Dalmeri,sito,riparo,45.9805,11.5770,Grigno,Trentino,Paleolitico superiore,"Riparo d'alta quota sull'altopiano della Marcesina.",,muse-trento,,sì
+riparo-villabruna,Riparo Villabruna,sito,riparo,46.0790,11.7850,Sovramonte,Veneto,Paleolitico superiore,"Riparo in Val Rosna, nelle Dolomiti bellunesi.",,museo-feltre,,sì
+mondeval-de-sora,Mondeval de Sora,sito,riparo,46.4686,12.0966,San Vito di Cadore,Veneto,Mesolitico,"Masso-riparo a oltre 2000 metri, sopra San Vito di Cadore.",,"museo-cazzetta; museo-inesistente",,sì
+grotta-paina,Grotta Paina,sito,grotta,45.4330,11.5700,Mossano,Veneto,Paleolitico superiore,"Grotta dei Colli Berici.",,museo-vicenza,,sì
+colbricon,Laghetti del Colbricon,sito,all'aperto,46.2900,11.7700,San Martino di Castrozza,Trentino,Mesolitico,"Accampamenti stagionali all'aperto vicino ai laghi d'alta quota.",,"muse-trento; museo-feltre",,sì
+pian-dei-laghetti,Sito senza coordinate,sito,all'aperto,,,,,,"Riga d'esempio con coordinate mancanti: la pagina esiste ma il pin no.",,muse-trento,,sì
+sito-in-bozza,Sito non ancora pronto,sito,grotta,45.9,11.3,,,,"Questa riga ha pubblicato = no: non deve comparire.",,,,no
+museo-verona,Museo di Storia Naturale di Verona,museo,,45.4433,11.0010,Verona,Veneto,,"Conserva reperti dai siti dei Monti Lessini.",,,museostorianaturaleverona.it,sì
+muse-trento,MUSE – Museo delle Scienze,museo,,46.0627,11.1135,Trento,Trentino,,"Museo delle scienze di Trento, con una sezione di preistoria alpina.",,,https://www.muse.it,sì
+museo-feltre,Museo Civico di Feltre,museo,,46.0177,11.9076,Feltre,Veneto,,"Museo civico con reperti dalla Val Rosna.",,,,sì
+museo-cazzetta,Museo Vittorino Cazzetta,museo,,46.4497,12.0347,Selva di Cadore,Veneto,,"Museo di Selva di Cadore dedicato alla preistoria delle Dolomiti.",,,,sì
+museo-vicenza,Museo Naturalistico Archeologico di Vicenza,museo,,45.5490,11.5480,Vicenza,Veneto,,"Museo cittadino con materiali dai Colli Berici.",,,,sì
+museo-verona,Riga duplicata,museo,,45.0,11.0,,,,"Questa riga ha un id già usato: va ignorata.",,,,sì
+riga-strana,Tipo non valido,necropoli,,45.5,11.5,,,,"Tipo diverso da sito/museo: va ignorata.",,,,sì

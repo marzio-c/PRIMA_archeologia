@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mappa from '../../components/Mappa.astro';
+import ElencoLuoghi from '../../components/ElencoLuoghi.astro';
+import config from '../../config.json';
+---
+<Base titolo={config.voceLuoghi.titolo} descrizione="I siti archeologici e i musei che ne conservano i reperti.">
+  <header class="testa">
+    <h1>Siti e musei</h1>
+    <p>I siti archeologici e i musei che ne conservano i reperti. Scegli un luogo sulla mappa o nell'elenco per aprirne la scheda.</p>
+  </header>
+  <Mappa />
+  <ElencoLuoghi />
+</Base>
+
+<style>
+  .testa { padding: 2.5rem var(--margine) 2rem; max-width: 52rem; }
+  .testa p { margin: 0; font-size: var(--t-1); line-height: 1.45; }
+</style>

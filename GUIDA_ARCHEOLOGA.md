@@ -2,7 +2,7 @@
 
 Il sito si aggiorna in due modi:
 
-- **Siti e musei** si gestiscono nel **foglio Google**. Ogni riga del foglio diventa un punto sulla mappa e una pagina dedicata.
+- **Siti e musei** si gestiscono nel **foglio Google** (qui: https://docs.google.com/spreadsheets/d/1-fuYxLyD7f4X5UtngttomQzHUAHcisdvPvsZ6A8DhHY/edit). Ogni riga del foglio diventa un punto sulla mappa e una pagina dedicata.
 - **Le pagine di testo** (la fine del Paleolitico, il Mesolitico, temi, progetto PRIMA…) sono file di testo su **GitHub**, che si modificano dal browser.
 
 Non serve installare niente. Dopo ogni modifica il sito online si aggiorna da solo: le pagine di testo in 2–3 minuti, il foglio entro la notte (o subito, se forzi l'aggiornamento: vedi la sezione 4).

@@ -1,0 +1,66 @@
+---
+// Testo di una pagina con le foto accanto ai paragrafi (vedi src/lib/blocchi.ts).
+import { blocchi } from '../lib/blocchi';
+
+interface Props { testo: string; racconto?: boolean }
+const { testo, racconto = false } = Astro.props;
+const parti = blocchi(testo);
+let righe = 0;
+const elenco = parti.map((b, i) => ({
+  ...b,
+  inversa: b.tipo === 'riga' && racconto && righe++ % 2 === 1,
+  scura: racconto && i === parti.length - 1 && b.tipo === 'riga',
+  introduzione: i === 0 && b.tipo === 'testo' && parti.length > 1,
+}));
+---
+<div class="racconto">
+  {elenco.map((b) => b.tipo === 'fascia' ? (
+    <div class="fascia" set:html={b.foto.join('')} />
+  ) : b.tipo === 'testo' ? (
+    <div class:list={['prosa', { introduzione: b.introduzione }]} set:html={b.html} />
+  ) : (
+    <div class:list={['riga', { inversa: b.inversa && !b.scura, scura: b.scura }]}>
+      <div class="prosa" set:html={b.html} />
+      <div class="riga-foto" set:html={b.foto.join('')} />
+    </div>
+  ))}
+</div>
+
+<style>
+  .racconto { --passo: clamp(3rem, 6vw, 5rem); display: grid; gap: var(--passo); padding-top: clamp(2.5rem, 6vw, 5rem); }
+  .racconto > * { min-width: 0; }
+  .racconto > .prosa { margin: 0 var(--margine); }
+  .introduzione { font-size: 1.25rem; line-height: 1.6; max-width: 60ch; }
+  .prosa :global(> :first-child) { margin-top: 0; }
+  .prosa :global(> :last-child) { margin-bottom: 0; }
+
+  .riga {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 5rem);
+    align-items: start;
+    max-width: calc(84rem + 2 * var(--margine));
+    padding: 0 var(--margine);
+  }
+  .riga-foto { display: grid; gap: 2rem; }
+  .racconto :global(figure) { margin: 0; }
+  .riga-foto :global(img) { width: 100%; }
+
+  .fascia { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.75rem; }
+  .fascia :global(img) { width: 100%; height: clamp(16rem, 42vw, 34rem); object-fit: cover; }
+  .fascia :global(figcaption) { padding: 0 1rem 0 var(--margine); }
+  .fascia :global(figure + figure figcaption) { padding-left: 0; }
+
+  .scura { max-width: none; padding: var(--passo) var(--margine); background: var(--manganese); color: var(--calcare); }
+  .scura :global(figcaption) { color: #bdbab2; }
+
+  @media (min-width: 44.01rem) {
+    .inversa { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+    .inversa .prosa { order: 2; }
+    .riga:not(.scura) .riga-foto { position: sticky; top: calc(var(--altezza-testata) + 2rem); }
+  }
+  @media (max-width: 44rem) {
+    .riga, .fascia { grid-template-columns: minmax(0, 1fr); }
+    .fascia :global(figcaption), .fascia :global(figure + figure figcaption) { padding: 0 var(--margine); }
+  }
+</style>

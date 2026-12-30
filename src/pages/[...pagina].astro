@@ -1,11 +1,15 @@
 ---
 // Una pagina per ogni file Markdown in src/content/pagine (tranne home.md).
-// Una pagina con una cartella omonima (temi.md + temi/) mostra l'elenco delle sue pagine;
+// Una pagina con una cartella omonima (temi.md + temi/) mostra le sue pagine a fasce;
 // le pagine nella cartella rimandano alla pagina madre e alla successiva.
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { figlie, genitore } from '../lib/pagine';
-import { url, urlImmagine } from '../lib/url';
+import Bande from '../components/Bande.astro';
+import Copertina from '../components/Copertina.astro';
+import Racconto from '../components/Racconto.astro';
+import { figlie, genitore, prossimaNelMenu } from '../lib/pagine';
+import { foto, creditoHtml } from '../lib/foto';
+import { url } from '../lib/url';
 
 export async function getStaticPaths() {
   const pagine = await getCollection('pagine');
@@ -16,49 +20,59 @@ export async function getStaticPaths() {
 
 const { pagina } = Astro.props;
 const { Content } = await render(pagina);
-const immagine = urlImmagine(pagina.data.immagine);
+const { immagine, immagine_intera, stile } = pagina.data;
+// Le pagine con foto nel testo usano la disposizione a blocchi; le altre restano una colonna sola.
+const conFoto = /^!\[/m.test(pagina.body ?? '');
 const sottopagine = await figlie(pagina.id);
 const madre = await genitore(pagina.id);
 const sorelle = madre ? await figlie(madre.id) : [];
 const successiva = sorelle[sorelle.findIndex((p) => p.id === pagina.id) + 1];
+// In fondo alle pagine con foto: grande rimando alla pagina che segue.
+const seguito = immagine ? (madre ? successiva : await prossimaNelMenu(pagina)) : null;
+const fotoSeguito = seguito && foto(seguito.data.immagine_anteprima ?? seguito.data.immagine);
 ---
 <Base titolo={pagina.data.titolo} descrizione={pagina.data.descrizione}>
-  <article class="pagina">
-    <header>
-      {madre && <a class="pagina-madre" href={url(`${madre.id}/`)}>{madre.data.titolo}</a>}
-      {!madre && pagina.data.sezione && <p class="pagina-madre">{pagina.data.sezione}</p>}
-      <h1>{pagina.data.titolo}</h1>
-    </header>
-
-    {immagine && <img class="pagina-immagine" src={immagine} alt="" />}
-
-    <div class="prosa">
-      <Content />
-    </div>
-
-    {sottopagine.length > 0 && (
-      <ul class="sottopagine">
-        {sottopagine.map((s) => (
-          <li>
-            <h2><a href={url(`${s.id}/`)}>{s.data.titolo}</a></h2>
-            {s.data.descrizione && <p>{s.data.descrizione}</p>}
-          </li>
-        ))}
-      </ul>
+  <article class:list={['pagina', { 'pagina--foto': immagine || conFoto }]}>
+    {immagine ? (
+      <Copertina immagine={immagine} intera={immagine_intera}>
+        {madre && <a class="pagina-madre" href={url(`${madre.id}/`)}>{madre.data.titolo}</a>}
+        <h1 class="titolo-foto">{pagina.data.titolo}</h1>
+      </Copertina>
+    ) : (
+      <header>
+        {madre && <a class="pagina-madre" href={url(`${madre.id}/`)}>{madre.data.titolo}</a>}
+        {!madre && pagina.data.sezione && <p class="pagina-madre">{pagina.data.sezione}</p>}
+        <h1>{pagina.data.titolo}</h1>
+      </header>
     )}
+
+    {conFoto
+      ? <Racconto testo={pagina.body!} racconto={stile === 'racconto'} />
+      : pagina.body?.trim() && <div class="prosa corpo"><Content /></div>}
+
+    {sottopagine.length > 0 && <Bande pagine={sottopagine} />}
 
     {madre && (
       <nav class="pagina-seguito" aria-label="Altre pagine">
         <a href={url(`${madre.id}/`)}>Torna a {madre.data.titolo}</a>
-        {successiva && <a href={url(`${successiva.id}/`)}>Prosegui con {successiva.data.titolo}</a>}
+        {successiva && !fotoSeguito && <a href={url(`${successiva.id}/`)}>Prosegui con {successiva.data.titolo}</a>}
       </nav>
+    )}
+    {seguito && fotoSeguito && (
+      <>
+        <a class="rimando" href={url(`${seguito.id}/`)}>
+          <img src={fotoSeguito.src} alt="" loading="lazy" decoding="async" style={`object-position:${fotoSeguito.posizione}`} />
+          <span>Prosegui con {seguito.data.titolo}</span>
+        </a>
+        <p class="rimando-credito didascalia" set:html={creditoHtml(fotoSeguito)} />
+      </>
     )}
   </article>
 </Base>
 
 <style>
-  .pagina { padding: 2.5rem var(--margine) 0; }
-  header { max-width: 52rem; margin-bottom: 2.5rem; }
+  header { max-width: 52rem; padding: 2.5rem var(--margine) 0; margin-bottom: 2.5rem; }
+  .corpo { margin: 0 var(--margine); }
   .pagina-madre {
     display: inline-block;
     margin: 0 0 0.75rem;
@@ -67,20 +81,8 @@ const successiva = sorelle[sorelle.findIndex((p) => p.id === pagina.id) + 1];
     color: var(--manganese-tenue);
   }
   h1 { margin: 0; }
-  .pagina-immagine { width: 100%; max-height: 60vh; object-fit: cover; margin-bottom: 3rem; }
-  .prosa :global(img) { margin: 2rem 0; }
-
-  .sottopagine {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: var(--misura);
-  }
-  .sottopagine li { padding: 1.4rem 0 1.2rem; border-top: 1px solid var(--linea); }
-  .sottopagine li:last-child { border-bottom: 1px solid var(--linea); }
-  .sottopagine h2 { font-size: var(--t-2); margin-bottom: 0.3em; }
-  .sottopagine h2 a { text-decoration-thickness: 3px; }
-  .sottopagine p { margin: 0; color: var(--manganese-tenue); }
+  .titolo-foto { font-size: clamp(2.6rem, 9vw, 7rem); line-height: 0.95; }
+  .pagina--foto .pagina-madre:is(a), .titolo-foto { color: #fff; }
 
   .pagina-seguito {
     display: flex;
@@ -88,10 +90,26 @@ const successiva = sorelle[sorelle.findIndex((p) => p.id === pagina.id) + 1];
     justify-content: space-between;
     gap: 1rem 2rem;
     max-width: var(--misura);
-    margin-top: 3.5rem;
+    margin: 3.5rem var(--margine) 0;
     padding-top: 1.2rem;
     border-top: 1px solid var(--linea);
     font-family: var(--f-titoli);
   }
+  .pagina--foto .pagina-seguito { border: 0; }
   .pagina-seguito a:last-child:not(:first-child) { text-align: right; }
+
+  .rimando { display: block; position: relative; margin-top: 3rem; overflow: hidden; background: var(--manganese); color: #fff; text-decoration: none; }
+  .rimando img { width: 100%; height: clamp(12rem, 30vw, 22rem); object-fit: cover; filter: brightness(0.62); transition: filter 0.35s; }
+  .rimando:hover img { filter: brightness(0.8); }
+  .rimando span {
+    position: absolute;
+    left: var(--margine);
+    right: var(--margine);
+    bottom: 1.4rem;
+    font: 650 clamp(1.6rem, 4vw, 2.6rem) / 1.15 var(--f-titoli);
+    font-stretch: 118%;
+    text-decoration: underline 4px var(--ocra);
+    text-underline-offset: 0.2em;
+  }
+  .rimando-credito { margin: 0.6rem 0 0; padding: 0 var(--margine); }
 </style>

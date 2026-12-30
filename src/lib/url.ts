@@ -5,8 +5,8 @@ export function url(percorso = '') {
   return `${base}/${p}`;
 }
 
-/** Immagine: URL esterno così com'è, file locale con il percorso base. */
+/** Immagine: URL esterno così com'è; un nome di file senza cartella sta in public/immagini. */
 export function urlImmagine(v: string | null | undefined) {
   if (!v) return null;
-  return /^https?:\/\//.test(v) ? v : url(v);
+  return /^https?:\/\//.test(v) ? v : url(v.includes('/') ? v : `immagini/${v}`);
 }

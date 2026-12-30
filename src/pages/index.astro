@@ -2,37 +2,45 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Mappa from '../components/Mappa.astro';
+import Bande from '../components/Bande.astro';
+import Copertina from '../components/Copertina.astro';
 import ElencoLuoghi from '../components/ElencoLuoghi.astro';
 import config from '../config.json';
 import { figlie } from '../lib/pagine';
+import { foto, creditoHtml } from '../lib/foto';
 import { url } from '../lib/url';
 
 const home = await getEntry('pagine', 'home');
 const { Content } = home ? await render(home) : { Content: null };
-// In home compaiono i temi che hanno una descrizione.
-const temi = (await figlie('temi')).filter((t) => t.data.descrizione);
+// In home compaiono i primi tre temi (l'ordine è dato da «posizione»).
+const temi = (await figlie('temi')).slice(0, 3);
+const immagine = home?.data.immagine;
+const fotoHome = foto(immagine);
 const incorpora = home?.data.incorpora;
 ---
 <Base descrizione={home?.data.descrizione}>
-  <section class="apertura">
-    <h1>{config.titolo}</h1>
-    <p class="sottotitolo">{config.sottotitolo}</p>
-    <div class="apertura-testo prosa">{Content && <Content />}</div>
-  </section>
+  {immagine ? (
+    <Copertina immagine={immagine} bassa didascalia={false}>
+      <div class="marchio-foto">
+        <h1>{config.titolo}</h1>
+        <p class="sottotitolo">{config.sottotitolo}</p>
+      </div>
+    </Copertina>
+  ) : (
+    <div class="apertura">
+      <h1>{config.titolo}</h1>
+      <p class="sottotitolo">{config.sottotitolo}</p>
+    </div>
+  )}
 
   <Mappa />
+
+  <div class="introduzione prosa">{Content && <Content />}</div>
 
   {temi.length > 0 && (
     <section class="temi" aria-labelledby="titolo-temi">
       <h2 id="titolo-temi"><a href={url('temi/')}>temi</a></h2>
-      <ul>
-        {temi.map((t) => (
-          <li>
-            <h3><a href={url(`${t.id}/`)}>{t.data.titolo}</a></h3>
-            <p>{t.data.descrizione}</p>
-          </li>
-        ))}
-      </ul>
+      <Bande pagine={temi} livello="h3" />
     </section>
   )}
 
@@ -46,18 +54,16 @@ const incorpora = home?.data.incorpora;
   )}
 
   <ElencoLuoghi />
+
+  {fotoHome?.autore && (
+    <p class="credito-apertura didascalia">In apertura: {fotoHome.didascalia} <Fragment set:html={creditoHtml(fotoHome)} /></p>
+  )}
 </Base>
 
 <style>
-  .apertura {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: 0.5rem 3rem;
-    align-items: end;
-    padding: 3.5rem var(--margine) 2.5rem;
-  }
+  .apertura { padding: 3.5rem var(--margine) 2.5rem; }
+  .marchio-foto { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 3rem; }
   h1 {
-    grid-row: span 2;
     margin: 0;
     font-size: clamp(3.5rem, 11vw, 8.5rem);
     font-stretch: 125%;
@@ -67,42 +73,20 @@ const incorpora = home?.data.incorpora;
   }
   .sottotitolo {
     margin: 0;
+    max-width: 24rem;
     font-family: var(--f-titoli);
-    font-stretch: 112%;
-    font-size: var(--t-1);
+    font-weight: 500;
+    font-size: 1.15rem;
     line-height: 1.3;
   }
-  .apertura-testo :global(p:last-child) { margin-bottom: 0; }
-  .temi {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-    gap: 1rem 3rem;
-    padding: 4rem var(--margine) 1rem;
-  }
-  .temi > h2 { font-size: var(--t-2); }
+  .introduzione { margin: 2.5rem var(--margine) 0; font-size: 1.3rem; line-height: 1.6; max-width: 62ch; }
+  .temi { padding-top: 4rem; }
+  .temi > h2 { padding: 0 var(--margine); font-size: clamp(2rem, 4vw, 3.2rem); }
   .temi > h2 a { text-decoration: none; }
-  .temi ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    gap: 2rem 2.5rem;
-  }
-  .temi li { border-top: 3px solid var(--manganese); padding-top: 0.9rem; }
-  .temi h3 { font-size: var(--t-1); margin-bottom: 0.4em; }
-  .temi h3 a { text-decoration: none; }
-  .temi h3 a:hover { text-decoration: underline; text-decoration-color: var(--ocra); }
-  .temi p { margin: 0; font-size: 1rem; line-height: 1.6; }
+  .credito-apertura { margin: 3rem 0 0; padding: 0 var(--margine); }
 
   .incorpora { padding: 4rem var(--margine) 0; }
   .incorpora h2 { font-size: var(--t-2); }
   .incorpora-cornice { aspect-ratio: 16 / 9; max-height: 80vh; background: var(--calcare-chiaro); border: 1px solid var(--linea); }
   .incorpora iframe { width: 100%; height: 100%; border: 0; display: block; }
-
-  @media (max-width: 52rem) {
-    .temi { grid-template-columns: 1fr; }
-    .apertura { grid-template-columns: 1fr; padding-top: 2.5rem; }
-    h1 { grid-row: auto; margin-bottom: 0.5rem; }
-  }
 </style>

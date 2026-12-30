@@ -5,6 +5,7 @@ descrizione: Le nostre montagne sono state protagoniste di una storia di esplora
 # incorpora:
 #   titolo: Un accampamento preistorico 3D
 #   url: https://edu.cospaces.io/...
+immagine: panorama-pelmo.jpg
 ---
 
 Le nostre montagne sono state protagoniste di una storia di esplorazione, adattamento e conquista avvenuta 15.000 anni fa. Prima che città e strade solcassero la pianura, prima dell’agricoltura e prima della scrittura.

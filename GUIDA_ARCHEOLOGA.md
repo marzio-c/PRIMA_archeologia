@@ -104,7 +104,7 @@ La parte tra le due righe `---` contiene le impostazioni della pagina:
 | `titolo:` | Il titolo della pagina e la voce del menu |
 | `ordine:` | La posizione nel menu (1 = prima voce). Senza `ordine` la pagina esiste ma non compare nel menu |
 | `sezione:` | Facoltativa. Mette la pagina in un sottomenu, per esempio `sezione: chi siamo` |
-| `immagine:` | Facoltativa. Un'immagine in cima alla pagina (vedi la sezione 3) |
+| `immagine:` | Facoltativa. La grande foto in apertura, con il titolo sopra (vedi la sezione 3) |
 
 Fai attenzione a lasciare le due righe `---` e i due punti dopo ogni nome (`titolo:`).
 
@@ -112,12 +112,12 @@ Il testo della **home** è nel file `home.md`.
 
 ### I temi
 
-I temi (il tempo, gli ambienti, la vita quotidiana, le risorse, il pensiero e l'aldilà) sono nella cartella `src/content/pagine/temi`. La pagina «temi» li elenca da sola, e in fondo a ogni tema ci sono i link «Torna a temi» e «Prosegui con…». Nelle pagine dei temi si usano due righe in più:
+I temi (il tempo, gli ambienti, la vita quotidiana, le risorse, il pensiero e l'aldilà) sono nella cartella `src/content/pagine/temi`. La pagina «temi» li mostra da sola, a fasce: la foto di ogni fascia è quella indicata in `immagine:`. In home compaiono i **primi tre**, secondo la `posizione`. In fondo a ogni tema ci sono i link «Torna a temi» e «Prosegui con…». Nelle pagine dei temi si usano due righe in più:
 
 | Riga | A cosa serve |
 |---|---|
 | `posizione:` | L'ordine dei temi (1 = primo) |
-| `descrizione:` | Il riassunto che compare nell'elenco dei temi. **I temi con una descrizione compaiono anche in home.** Se il testo contiene i due punti (`:`), mettilo tra virgolette: `descrizione: "…"` |
+| `descrizione:` | Il riassunto che compare nella fascia. Se manca, il sito usa la prima frase del testo. Se il testo contiene i due punti (`:`), mettilo tra virgolette: `descrizione: "…"` |
 
 Per aggiungere un tema basta creare un nuovo file nella cartella `temi`.
 
@@ -169,6 +169,23 @@ Nella colonna `immagine` del foglio, o nella riga `immagine:` di una pagina, puo
   4. Nel foglio scrivi solo il nome del file, per esempio `riparo-tagliente.jpg`.
 
 Usa nomi di file senza spazi né accenti e foto larghe al massimo 2000 pixel.
+
+### Mettere una foto accanto a un paragrafo
+
+1. Carica la foto in `public` → `immagini`, come spiegato qui sopra.
+2. Apri la pagina e, **dopo il testo che la foto deve accompagnare**, scrivi una riga come questa, con una riga vuota prima e una dopo:
+
+```markdown
+![Descrizione della foto per chi non la vede](/immagini/nome-della-foto.jpg "Didascalia che si legge sotto la foto")
+```
+
+L'indirizzo deve cominciare con `/immagini/`. Su computer la foto sta accanto al testo, sul telefono va sotto. Due foto su righe attaccate, senza riga vuota in mezzo, formano una fascia larga quanto la pagina.
+
+### Didascalia, autore e licenza
+
+Sono nel file `src/foto.json`, una voce per ogni foto. Per una foto nuova copia una voce che c'è già e cambia i dati; fai attenzione alle virgolette e alla virgola tra una voce e l'altra. Se la foto è vostra, puoi evitare questo file e scrivere la didascalia nella riga qui sopra.
+
+Le foto prese da Wikimedia Commons si possono usare solo indicando autore e licenza: non togliere quei dati. Per **sostituire** una foto, caricane una nuova con un altro nome e cambia il nome nella pagina.
 
 ---
 

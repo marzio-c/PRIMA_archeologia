@@ -1,0 +1,29 @@
+---
+// Foto a tutta larghezza in apertura di pagina, con il titolo sopra.
+import { foto, creditoHtml } from '../lib/foto';
+
+interface Props { immagine: string; intera?: boolean; bassa?: boolean; didascalia?: boolean }
+const { immagine, intera, bassa, didascalia = true } = Astro.props;
+const f = foto(immagine)!;
+const testo = didascalia ? [f.didascalia, creditoHtml(f)].filter(Boolean).join(' ') : '';
+---
+<div class:list={['copertina', { 'copertina--intera': intera, 'copertina--bassa': bassa }]}>
+  <img src={f.src} alt={f.alt} style={`object-position:${f.posizione}`} fetchpriority="high" />
+  <div class="copertina-testo"><slot /></div>
+</div>
+{testo && <p class="copertina-didascalia didascalia" set:html={testo} />}
+
+<style>
+  .copertina { position: relative; background: var(--manganese); color: #fff; }
+  .copertina img { width: 100%; height: min(74vh, 46rem); object-fit: cover; }
+  .copertina--bassa img { height: clamp(15rem, 38vh, 24rem); }
+  .copertina--intera { background: #000; }
+  .copertina--intera img { object-fit: contain; }
+  .copertina::after { content: ''; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(30 27 24 / 0.75)); }
+  .copertina--bassa::after { inset: 20% 0 0; }
+  .copertina-testo { position: absolute; z-index: 1; inset: auto var(--margine) 1.8rem; }
+  .copertina-didascalia { margin: 0.6rem 0 0; padding: 0 var(--margine); }
+  @media (max-width: 44rem) {
+    .copertina:not(.copertina--bassa) img { height: min(62vh, 32rem); }
+  }
+</style>

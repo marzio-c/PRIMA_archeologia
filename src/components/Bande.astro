@@ -1,0 +1,105 @@
+---
+// Elenco di pagine a fasce: la foto fa da sfondo, il testo si alterna a destra e a sinistra.
+import type { CollectionEntry } from 'astro:content';
+import { foto, creditoHtml } from '../lib/foto';
+import { riassunto } from '../lib/pagine';
+import { url } from '../lib/url';
+
+interface Props { pagine: CollectionEntry<'pagine'>[]; livello?: 'h2' | 'h3' }
+const { pagine, livello: Titolo = 'h2' } = Astro.props;
+const voci = pagine.map((p) => ({
+  titolo: p.data.titolo,
+  testo: riassunto(p),
+  href: url(`${p.id}/`),
+  intera: p.data.immagine_intera && !p.data.immagine_anteprima,
+  foto: foto(p.data.immagine_anteprima ?? p.data.immagine),
+}));
+const crediti = voci.filter((v) => v.foto?.autore);
+---
+<ul class="bande">
+  {voci.map((v) => (
+    <li class:list={{ intera: v.intera }}>
+      <a href={v.href}>
+        {v.foto && <img src={v.foto.src} alt="" loading="lazy" decoding="async" style={v.intera ? undefined : `object-position:${v.foto.posizione}`} />}
+        <div>
+          <Titolo>{v.titolo}</Titolo>
+          {v.testo && <p>{v.testo}</p>}
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>
+{crediti.length > 0 && (
+  <ul class="bande-crediti didascalia">
+    {crediti.map((v) => <li>{v.titolo}: {v.foto!.didascalia} <Fragment set:html={creditoHtml(v.foto!)} /></li>)}
+  </ul>
+)}
+
+<style>
+  .bande, .bande-crediti { list-style: none; margin: 0; padding: 0; }
+  .bande li + li { margin-top: 4px; }
+  .bande a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(18rem, 46vh, 27rem);
+    padding: 2.5rem var(--margine);
+    overflow: hidden;
+    background: #1e1b18;
+    color: #fff;
+    text-decoration: none;
+  }
+  .bande li.intera a { background: #000; }
+  .bande li:nth-child(odd) a { justify-content: flex-end; text-align: right; }
+  .bande img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.35s, transform 0.6s;
+  }
+  .bande .intera img { object-fit: contain; object-position: 12% 50%; }
+  .bande .intera:nth-child(even) img { object-position: 88% 50%; }
+  .bande a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgb(20 18 16 / 0.82), rgb(20 18 16 / 0.6) 40%, rgb(20 18 16 / 0) 72%);
+  }
+  .bande li:nth-child(odd) a::after { background: linear-gradient(to left, rgb(20 18 16 / 0.82), rgb(20 18 16 / 0.6) 40%, rgb(20 18 16 / 0) 72%); }
+  .bande div { position: relative; z-index: 1; width: min(100%, 34rem); }
+  .bande :is(h2, h3) {
+    display: inline;
+    font-size: clamp(2.2rem, 4.6vw, 4rem);
+    font-weight: 650;
+    background: linear-gradient(var(--ocra), var(--ocra)) 0 100% / 0 5px no-repeat;
+    transition: background-size 0.35s;
+  }
+  .bande li:nth-child(odd) :is(h2, h3) { background-position: 100% 100%; }
+  .bande p { margin: 0.9rem 0 0; font-size: 1.08rem; line-height: 1.55; }
+
+  /* Con il mouse: la fascia scelta si illumina, le altre si scuriscono. */
+  @media (hover: hover) {
+    .bande img { filter: brightness(0.88) saturate(0.88); }
+    .bande:hover img { filter: brightness(0.42) saturate(0.5); }
+    .bande a:hover img { filter: none; transform: scale(1.03); }
+    .bande a:hover :is(h2, h3) { background-size: 100% 5px; }
+  }
+  .bande a:focus-visible { outline-offset: -6px; outline-color: var(--ocra); }
+  .bande a:focus-visible :is(h2, h3) { background-size: 100% 5px; }
+
+  .bande-crediti {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem 1.5rem;
+    margin-top: 1.5rem;
+    padding: 0 var(--margine);
+  }
+
+  @media (max-width: 44rem) {
+    .bande a { min-height: 27rem; align-items: flex-end; }
+    .bande a::after, .bande li:nth-child(odd) a::after { background: linear-gradient(rgb(20 18 16 / 0) 15%, rgb(20 18 16 / 0.86) 60%); }
+    .bande .intera img, .bande .intera:nth-child(even) img { object-position: 50% 0; }
+  }
+</style>

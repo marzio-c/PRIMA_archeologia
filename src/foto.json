@@ -1,0 +1,169 @@
+{
+  "panorama-pelmo.jpg": {
+    "didascalia": "Boschi e prati in quota con il monte Pelmo.",
+    "alt": "Panorama di boschi, prati e monte Pelmo sotto un cielo nuvoloso",
+    "autore": "Andrea Covacich",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Immersi_nella_natura.jpg",
+    "posizione": "62% 70%"
+  },
+  "lago-baste.jpg": {
+    "didascalia": "Il lago delle Baste e il monte Pelmo, vicino a Mondeval de Sora.",
+    "alt": "Lago alpino con il monte Pelmo riflesso",
+    "autore": "El-turbio",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Il_pelmo_che_si_specchia_e_si_piace_sul_lago_delle_baste.jpg",
+    "posizione": "50% 60%"
+  },
+  "north-sentinel.jpg": {
+    "didascalia": "L’isola di North Sentinel vista dal satellite.",
+    "alt": "Isola coperta di foresta circondata dalla barriera corallina",
+    "autore": "contiene dati Copernicus Sentinel 2022, ESA",
+    "licenza": "uso libero con attribuzione",
+    "link": "https://commons.wikimedia.org/wiki/File:North_Sentinel_Island_2022-03-06_Sentinel-2_L2A_True_color.jpg"
+  },
+  "faggeta-cansiglio.jpg": {
+    "didascalia": "Faggeta nella foresta del Cansiglio.",
+    "alt": "Bosco di faggi in autunno",
+    "autore": "Bionik23",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Bosco_del_Cansiglio_3.jpg"
+  },
+  "laghi-colbricon.jpg": {
+    "didascalia": "I laghi di Colbricon, nel Lagorai.",
+    "alt": "Lago di montagna tra prati e abeti",
+    "autore": "Reykiavik",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Rifugio_e_Laghi_di_Colbricon_(mt.1927).jpg"
+  },
+  "sepoltura-mondeval.jpg": {
+    "didascalia": "La sepoltura di Valmo, l’uomo di Mondeval de Sora. Museo Vittorino Cazzetta, Selva di Cadore.",
+    "alt": "Scheletro nella sepoltura mesolitica di Mondeval de Sora",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Valmo_L%27Uomo_di_Mondeval_Museo_Vittorino_Cazzetta.jpg",
+    "posizione": "40% 50%"
+  },
+  "microliti.jpg": {
+    "didascalia": "Microliti mesolitici in selce, dall’Inghilterra.",
+    "alt": "Sei piccoli strumenti in selce, fronte e retro, con scala in centimetri",
+    "autore": "Somerset County Council",
+    "licenza": "CC BY-SA 2.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Mesolithic_microliths_(FindID_433091).jpg"
+  },
+  "dolomiti.jpg": {
+    "didascalia": "Paesaggio delle Dolomiti in quota.",
+    "alt": "Prati e rocce in quota nelle Dolomiti",
+    "autore": "Petr Kraumann",
+    "licenza": "CC BY 3.0 (ritagliata)",
+    "link": "https://commons.wikimedia.org/wiki/File:Dolomites_-_panoramio_(5).jpg",
+    "posizione": "50% 60%"
+  },
+  "riparo-dalmeri.jpg": {
+    "didascalia": "Riparo Dalmeri, sull’altopiano della Marcesina.",
+    "alt": "Grande riparo sotto roccia nel bosco",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Riparo_Dalmeri_2.jpg"
+  },
+  "cervi.jpg": {
+    "didascalia": "Cervi al margine del bosco, zona del monte Pelmo.",
+    "alt": "Tre cervi sotto un abete, sulla neve",
+    "autore": "Bloody Nick",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Famigliola.jpg",
+    "posizione": "60% 50%"
+  },
+  "riparo-dalmeri-interno.jpg": {
+    "didascalia": "L’interno di Riparo Dalmeri, con la struttura allestita sul sito.",
+    "alt": "Interno del riparo con una struttura a cupola di rami",
+    "autore": "Stefano Neri/MUSE",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Riparo_Dalmeri_-_Foto_Stefano_Neri.jpg",
+    "posizione": "40% 45%"
+  },
+  "ossa-stambecco.jpg": {
+    "didascalia": "Ossa e denti di stambecco da Riparo Dalmeri. MUSE, Trento.",
+    "alt": "Ossa e una mandibola di stambecco",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Riparo_Dalmeri_Funde_Ibex_Alpensteinbock.jpg"
+  },
+  "pietra-dipinta.jpg": {
+    "didascalia": "Pietra dipinta con ocra da Riparo Dalmeri. MUSE, Trento.",
+    "alt": "Pietra con tracce di pittura rossa",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Riparo_Dalmeri_Artefakt_RD_116.jpg"
+  },
+  "nodulo-selce.jpg": {
+    "didascalia": "Un nodulo di selce raccolto vicino a Riparo Dalmeri.",
+    "alt": "Mano che tiene un nodulo di selce grigia",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Flint_Riparo_Dalmeri_4.jpg"
+  },
+  "ocra.jpg": {
+    "didascalia": "Frammento di ocra dal Pech-de-l’Azé, Francia (Paleolitico medio).",
+    "alt": "Frammento di ocra rossa",
+    "autore": "Eunostos",
+    "licenza": "CC BY-SA 4.0 (ritagliata)",
+    "link": "https://commons.wikimedia.org/wiki/File:Pigments,_oxyde_de_mangan%C3%A8se_et_ocre,_trouv%C3%A9s_sur_le_site_pr%C3%A9historique_du_Pech-de-l%27Az%C3%A9_en_France.jpg"
+  },
+  "ripari-villabruna.jpg": {
+    "didascalia": "I Ripari Villabruna, in Val Cismon.",
+    "alt": "Alta parete di roccia con prato alla base",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Ripari_Villabruna_1.jpg"
+  },
+  "lago-lagorai.jpg": {
+    "didascalia": "La valle del lago Lagorai, in Trentino.",
+    "alt": "Valle alpina con un lago sul fondo",
+    "autore": "Stefano Petri",
+    "licenza": "CC BY 3.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Lago_Lagorai_da_forcella_del_Vallone_-_panoramio.jpg"
+  },
+  "brina-cansiglio.jpg": {
+    "didascalia": "Brina e nebbia nella piana del Cansiglio.",
+    "alt": "Prato gelato e nebbia davanti ai boschi",
+    "autore": "Teto2020",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Cansiglio_tra_la_nebbia.jpg"
+  },
+  "scheggiatura.jpg": {
+    "didascalia": "Dimostrazione di scheggiatura della selce.",
+    "alt": "Mani che tengono un percussore e un nucleo di pietra scheggiata",
+    "autore": "National Park Service",
+    "licenza": "CC BY 2.0 (ritagliata)",
+    "link": "https://commons.wikimedia.org/wiki/File:Flint-knapping_Demonstration_(27349458154).jpg"
+  },
+  "arpione.jpg": {
+    "didascalia": "Arpione in osso da Le Mas-d’Azil, Francia (Aziliano, prima del Mesolitico).",
+    "alt": "Arpione a più denti su fondo nero",
+    "autore": "Didier Descouens",
+    "licenza": "CC BY-SA 4.0",
+    "link": "https://commons.wikimedia.org/wiki/File:Harpon_2010.0.3.5.jpg"
+  },
+  "arpione-verticale.jpg": {
+    "didascalia": "Arpione in osso da Le Mas-d’Azil, Francia (Aziliano, prima del Mesolitico).",
+    "alt": "Arpione a più denti su fondo nero",
+    "autore": "Didier Descouens",
+    "licenza": "CC BY-SA 4.0 (sfondo esteso)",
+    "link": "https://commons.wikimedia.org/wiki/File:Harpon_2010.0.3.5.jpg"
+  },
+  "nucleo-selce.jpg": {
+    "didascalia": "Nucleo in selce ricomposto con le sue schegge, da Riparo Dalmeri. MUSE, Trento.",
+    "alt": "Nucleo di selce chiara ricomposto",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 3.0 (ritagliata)",
+    "link": "https://commons.wikimedia.org/wiki/File:Riparo_Dalmeri_Kern_Cortex.jpg"
+  },
+  "valmo.jpg": {
+    "didascalia": "La sepoltura di Valmo a Mondeval de Sora. Museo Vittorino Cazzetta, Selva di Cadore.",
+    "alt": "Scheletro disteso sulla schiena nella fossa",
+    "autore": "Thilo Parg",
+    "licenza": "CC BY-SA 4.0 (ritagliata)",
+    "link": "https://commons.wikimedia.org/wiki/File:Valmo_L%27Uomo_di_Mondeval_Museo_Vittorino_Cazzetta_3.jpg"
+  }
+}

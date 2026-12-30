@@ -36,6 +36,7 @@ git push -u origin main
 1. Nel repository: **Settings → Pages**.
 2. In **Build and deployment → Source** scegli **GitHub Actions**.
 3. Vai su **Actions → Pubblica il sito → Run workflow**. Dopo 2–3 minuti il sito è online all'indirizzo `https://NOME-UTENTE.github.io/NOME-REPO/` (lo trovi anche in Settings → Pages).
+   → https://marzio-c.github.io/PRIMA_archeologia/
 
 Con un repository **privato** GitHub Pages richiede un piano a pagamento: conviene un repository pubblico.
 
